@@ -44,11 +44,12 @@ public class Variables {
         System.out.println("\n--- CAMPOS DE CLASE, VARIABLES LOCALES Y PARÁMETROS ---");
         System.out.println("Java no tiene variables globales fuera de las clases; un campo static pertenece a la clase.");
 
-        //Se muestra un warning porque la variable tituloGlobal de la clase Variables se está ocultando con una variable local del mismo nombre.
-        String tituloGlobal = "Este texto está en una variable local"; // Una variable local solo existe dentro de este método.
+        String tituloLocal = "Este texto está en una variable local"; // Una variable local solo existe dentro de este método.
         System.out.println("Campo de clase: " + Variables.tituloGlobal); // El nombre de clase distingue el campo static de la local.
-        System.out.println("Variable local: " + tituloGlobal);
-        mostrarParametro("texto enviado desde la llamada"); // El valor entre paréntesis es el argumento del método.
+        System.out.println("Variable local: " + tituloLocal);
+        String mensajeEnviado = "Este texto está en un parámetro"; // Un parámetro solo existe dentro del método que lo recibe.
+        mostrarParametro("Este texto está en un parámetro"); // El valor entre paréntesis es el argumento del método.
+        mostrarParametro(mensajeEnviado); // El valor entre paréntesis es el argumento del método.
 
         Variables ejemplo = new Variables(); // new crea un objeto para acceder a miembros de instancia.
         System.out.println("Campo de instancia: " + ejemplo.nombreEjemplo); // El campo de instancia pertenece a cada objeto.
@@ -56,7 +57,7 @@ public class Variables {
 
     private final String nombreEjemplo = "Campo de instancia"; // Sin static, cada objeto tiene su propio campo.
 
-    private static void mostrarParametro(String mensaje) { // mensaje es un parámetro local a este método.
-        System.out.println("Parámetro recibido: " + mensaje);
+    private static void mostrarParametro(String mensajeRecibido) { // mensaje es un parámetro local a este método.
+        System.out.println("Parámetro recibido: " + mensajeRecibido);
     }
 }

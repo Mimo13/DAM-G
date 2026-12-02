@@ -117,14 +117,19 @@ public class ArraysyTablas {
     // Ordena una tabla y realiza una búsqueda binaria.
     public static void mostrarOrdenacionYBusqueda() {
         System.out.println("\n--- ORDENACIÓN Y BÚSQUEDA ---");
-
+        
         int[] tiempos = {74, 52, 81, 63, 52, 90};
         System.out.println("Tabla original: " + Arrays.toString(tiempos));
         Arrays.sort(tiempos);
         System.out.println("Tabla ordenada: " + Arrays.toString(tiempos));
 
         int posicion = Arrays.binarySearch(tiempos, 63);
+        int numBuscar = 63;
+        int posicion2 = Arrays.binarySearch(tiempos, numBuscar);
         System.out.println("El valor 63 está en la posición: " + posicion);
+        
+        //La búsqueda con la variable numBuscar también devuelve la posición del valor 63.
+        System.out.println("El valor 63 está en la posición: " + posicion2);
         
         //Si usamos el valor de la posicion para acceder a la tabla, obtendremos el valor de esa posicion.
         System.out.println("El valor en esa posición es: " + tiempos[posicion]);
@@ -141,17 +146,25 @@ public class ArraysyTablas {
         System.out.println("\n--- COPIA DE TABLAS ---");
 
         int[] pedido = {12, 18, 25};
+        //La referencia apunta al mismo array que pedido, cualquier cambio afectará a ambos.
         int[] referencia = pedido;
+        //Creamos una copia del array pedido, independiente de la referencia.
         int[] copia = Arrays.copyOf(pedido, pedido.length);
 
+        System.out.println("Referencia original: " + Arrays.toString(referencia));
         referencia[0] = 100;
         System.out.println("Pedido después de modificar la referencia: " + Arrays.toString(pedido));
         System.out.println("La referencia comparte el mismo primer dato: " + referencia[0]);
 
         pedido[1] = 200;
+        //Aunque cambiamos el array pedido, la copia independiente no se ve afectada.
+        System.out.println("Pedido después de modificar el segundo dato: " + Arrays.toString(pedido));
+
         System.out.println("Copia independiente antes de más cambios: " + Arrays.toString(copia));
 
         int[] copiaAmpliada = Arrays.copyOf(copia, 5);
+        copiaAmpliada[3] = 300; //Añadimos un valor en la posición 3 de la copia ampliada.
+        copiaAmpliada[4] = 400;
         System.out.println("Copia ampliada: " + Arrays.toString(copiaAmpliada));
     }
 
@@ -169,7 +182,7 @@ public class ArraysyTablas {
         int[] ordenada = {8, 12, 19, 25, 31};
         System.out.print("Introduzca un valor para insertar ordenadamente: ");
         int nuevoOrdenado = leerEntero(teclado);
-        ordenada = insertarOrdenado(ordenada, nuevoOrdenado);
+        ordenada = insertarOrdenado(ordenada, nuevoOrdenado); //insertarOrdenado devuelve un nuevo array con el valor insertado en la posición correcta
         System.out.println("Tabla ordenada: " + Arrays.toString(ordenada));
     }
 
@@ -309,15 +322,22 @@ public class ArraysyTablas {
         int[] tablaNueva = new int[tablaOriginal.length + 1];
 
         // Copia los elementos anteriores a la posición de inserción.
+        //Esta funcion es como un bucle que inserta un elemento en su posición correcta dentro de un array ordenado.
         System.arraycopy(tablaOriginal, 0, tablaNueva, 0, posicion);
 
         // Inserta el nuevo elemento.
-        tablaNueva[posicion] = valor;
+        tablaNueva[posicion] = valor; //Añadimos el valor introducido por teclado en la posicion correcta
 
         // Copia los elementos posteriores desplazados una posición.
         System.arraycopy(tablaOriginal, posicion, tablaNueva, posicion + 1,
                          tablaOriginal.length - posicion);
-
+        
+        //array que nos llega desde ordenada = {8, 12, 13,19, 25, 31};
+        // tablaNueva = {8, 12, 13, 19, 25, 31}
+        //tablaOriginal[posicion] = 12. --> posición aquí vale 2
+        //tablaNueva[posicion] = 13
+        //tablaNueva[posicion+1] = tablaOriginal[posicion] --> en la posicon 3 de tablaNueva insertamos
+        // la posicion 2 de Tabla Original 
         return tablaNueva;
     }
 

@@ -38,3 +38,8 @@ gh auth setup-git
 ```
 
 Los scripts excluyen compilaciones, entornos virtuales, archivos `.class`, PDF y metadatos de macOS. Añaden o actualizan archivos remotos, pero no eliminan archivos del repositorio.
+
+
+## Ejecutar desde VS Code
+
+Abre el selector de tareas y ejecuta `Compilar y ejecutar Java`.
