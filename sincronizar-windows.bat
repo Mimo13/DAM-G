@@ -4,8 +4,8 @@ setlocal EnableExtensions
 set "PROJECT_ROOT=%~dp0"
 set "REPOSITORY_URL=https://github.com/Mimo13/DAM-G.git"
 set "BRANCH=main"
-set "WORK_ROOT=%TEMP%\dam-g-sync-%RANDOM%-%RANDOM%"
-set "CHECKOUT=%WORK_ROOT%\repository"
+set "WORK_ROOT="
+set "WORK_ROOT_CREATED=0"
 set "RESULT=0"
 
 where git >nul 2>nul
@@ -21,14 +21,13 @@ if not exist "%PROJECT_ROOT%src\" (
     goto :cleanup
 )
 
-if exist "%WORK_ROOT%\" (
-    echo Error: la carpeta temporal ya existe: "%WORK_ROOT%".
-    set "RESULT=1"
-    goto :cleanup
-)
-
+:choose_work_root
+set "WORK_ROOT=%TEMP%\dam-g-sync-%RANDOM%-%RANDOM%"
+if exist "%WORK_ROOT%\" goto :choose_work_root
 mkdir "%WORK_ROOT%" >nul 2>nul
 if errorlevel 1 goto :failed
+set "WORK_ROOT_CREATED=1"
+set "CHECKOUT=%WORK_ROOT%\repository"
 
 echo Clonando la rama %BRANCH%...
 git clone --quiet --single-branch --branch "%BRANCH%" "%REPOSITORY_URL%" "%CHECKOUT%"
@@ -65,5 +64,5 @@ echo Error: no se pudo completar la sincronizacion. Revisa la salida anterior.
 set "RESULT=1"
 
 :cleanup
-if exist "%WORK_ROOT%\" rmdir /s /q "%WORK_ROOT%"
+if "%WORK_ROOT_CREATED%"=="1" if exist "%WORK_ROOT%\" rmdir /s /q "%WORK_ROOT%"
 exit /b %RESULT%
