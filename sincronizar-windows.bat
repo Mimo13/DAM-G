@@ -21,6 +21,15 @@ if not exist "%PROJECT_ROOT%src\" (
     goto :cleanup
 )
 
+if exist "%WORK_ROOT%\" (
+    echo Error: la carpeta temporal ya existe: "%WORK_ROOT%".
+    set "RESULT=1"
+    goto :cleanup
+)
+
+mkdir "%WORK_ROOT%" >nul 2>nul
+if errorlevel 1 goto :failed
+
 echo Clonando la rama %BRANCH%...
 git clone --quiet --single-branch --branch "%BRANCH%" "%REPOSITORY_URL%" "%CHECKOUT%"
 if errorlevel 1 goto :failed
