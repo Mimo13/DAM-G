@@ -1,9 +1,13 @@
 # Java build output
 *.class
 bin/
+target/
 
-# Python environments in the local workspace
+# Local Python environments
 .venv/
+venv/
 
-# macOS metadata
+# Local tool and OS files
 .DS_Store
+__pycache__/
+*.pyc
