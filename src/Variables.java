@@ -44,6 +44,7 @@ public class Variables {
         System.out.println("\n--- CAMPOS DE CLASE, VARIABLES LOCALES Y PARÁMETROS ---");
         System.out.println("Java no tiene variables globales fuera de las clases; un campo static pertenece a la clase.");
 
+        //Se muestra un warning porque la variable tituloGlobal de la clase Variables se está ocultando con una variable local del mismo nombre.
         String tituloGlobal = "Este texto está en una variable local"; // Una variable local solo existe dentro de este método.
         System.out.println("Campo de clase: " + Variables.tituloGlobal); // El nombre de clase distingue el campo static de la local.
         System.out.println("Variable local: " + tituloGlobal);
