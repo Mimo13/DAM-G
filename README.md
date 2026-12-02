@@ -18,6 +18,11 @@ java -cp bin App
 
 El menú principal permite acceder a los ejemplos de `Variables.java` y a los de `ArraysyTablas.java`.
 
+## Ejercicios
+
+- [Ejercicios de variables y tipos](tareas/Variables.md)
+- [Ejercicios de arrays y tablas](tareas/ArraysyTablas.md)
+
 ## Sincronizar con GitHub
 
 Los scripts de la raíz suben los cambios al repositorio `Mimo13/DAM-G`:
